@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css">
 <script>if(/Mac|iPhone|iPad/.test(navigator.platform))document.documentElement.dataset.apple="";try{if(localStorage.look==="light")document.documentElement.dataset.look="light"}catch{}</script>
 <style>
-:root{color-scheme:light;--bg:#fff;--soft:#f5f3f8;--ink:#17131f;--mute:#5f5a6b;--line:#e4e0ea;--pill:#f1eef6;--heart:#c23bb0;--g1:#4b3bc4;--g2:#b02f8c;--g3:#d9502f}
-:root[data-look=dark]{color-scheme:dark;--bg:#0c0a12;--soft:#17141f;--ink:#f6f3fa;--mute:#aaa4b8;--line:#2b2636;--pill:#1c1925;--g1:#a99bff;--g2:#f58acb;--g3:#ffab7d}
+:root{color-scheme:light;--bg:#fff;--soft:#f5f3f8;--ink:#17131f;--mute:#5f5a6b;--line:#e4e0ea;--pill:#f1eef6;--heart:#c23bb0;--g1:#4b3bc4;--g2:#b02f8c;--g3:#d9502f;--big:#4a28e0,#d0188a,#e8480f}
+:root[data-look=dark]{color-scheme:dark;--bg:#0c0a12;--soft:#17141f;--ink:#f6f3fa;--mute:#aaa4b8;--line:#2b2636;--pill:#1c1925;--g1:#a99bff;--g2:#f58acb;--g3:#ffab7d;--big:#8a66ff,#ff4aa5,#ff8b3d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Geist Variable",system-ui,sans-serif;overflow-x:clip}
@@ -39,12 +39,12 @@ summary h3{padding-bottom:.16em;margin-bottom:-.16em}
 [data-look=dark] .moon,[data-look=light] .sun{opacity:0;transform:rotate(-90deg) scale(.4)}
 .gh,.ghl{display:inline-flex;align-items:center;gap:9px}.gh svg,.ghl svg{width:18px;height:18px}
 nav .gh{color:var(--ink);font-weight:600;line-height:1.4;padding:8px 17px;border-radius:99px}
-.grad{display:block;width:fit-content;padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3));background-clip:text;-webkit-background-clip:text;color:transparent}
+.grad{display:block;width:fit-content;padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(90deg,var(--big));background-clip:text;-webkit-background-clip:text;color:transparent}
 .hero{padding-block:clamp(56px,11vh,120px) clamp(36px,6vh,64px)}
 /* Apple devices show their own San Francisco font here; others show Geist. */
 [data-apple] .hero h1{font-family:system-ui,-apple-system,sans-serif}
 /* In the dark look, one gradient runs through the whole headline. */
-[data-look=dark] .hero h1{width:fit-content;padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3));background-clip:text;-webkit-background-clip:text;color:transparent}[data-look=dark] .grad{background:none}
+[data-look=dark] .hero h1{width:fit-content;padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(90deg,var(--big));background-clip:text;-webkit-background-clip:text;color:transparent}[data-look=dark] .grad{background:none}
 .hero h1{font-weight:600;font-size:clamp(48px,6.25vw,80px);line-height:1.05;letter-spacing:-.015em}
 .hero p{margin-top:24px;font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:46ch}
 details{border-top:1px solid var(--line)}
@@ -195,7 +195,7 @@ function draw(){
     c.fillStyle=v('--bg');c.fillRect(0,0,W,H);
     c.save();c.translate(W/2-lx*k*hold,H/2-ly*k*hold-up*H*.1);c.scale(k,k);
     c.globalCompositeOperation='destination-out';c.fillStyle='#000';text();
-    if(grad){c.globalCompositeOperation='source-over';c.globalAlpha=grad;const g=c.createLinearGradient(-w0/2,0,w0/2,0);g.addColorStop(0,v('--g1'));g.addColorStop(.55,v('--g2'));g.addColorStop(1,v('--g3'));c.fillStyle=g;text()}
+    if(grad){c.globalCompositeOperation='source-over';c.globalAlpha=grad;const g=c.createLinearGradient(-w0/2,0,w0/2,0);v('--big').split(',').forEach((x,i)=>g.addColorStop(i/2,x.trim()));c.fillStyle=g;text()}
     c.restore();
   }
   photo.style.transform=`scale(${1.18-.18*part(p,0,.6)})`;photo.style.visibility=grad===1?'hidden':'';
