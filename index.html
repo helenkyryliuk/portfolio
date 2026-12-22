@@ -65,6 +65,7 @@ details[open]::details-content{height:auto;opacity:1}
 .body{padding-bottom:40px}
 .body p{max-width:62ch;color:var(--mute)}
 .body p+p{margin-top:12px}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0}.tags li{font-size:14px;font-weight:500;line-height:1.4;padding:5px 13px;border-radius:99px;color:var(--g1);background:color-mix(in srgb,var(--g1) 12%,var(--bg))}
 .pics{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:26px}
 .pics img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;border:1px solid var(--line);display:block}
 .pics img:first-child{grid-row:span 2;aspect-ratio:16/10}
@@ -104,13 +105,15 @@ footer .by{color:var(--ink);font-weight:500;padding-bottom:3px;background:linear
   <section id="work" aria-label="Projects">
     <details name="work" open>
       <summary><h3>PayPilot</h3><span>Payment links for creators</span><i></i></summary>
-      <div class="body"><p>A creator makes a link, a buyer pays through Stripe, and the payment shows up in the creator's dashboard. Built with React, TypeScript, Express and PostgreSQL.</p>
+      <div class="body"><p>A creator makes a link, a buyer pays through Stripe, and the payment shows up in the creator's dashboard.</p>
       <p><a href="https://paypilot-nz.vercel.app">Open the live demo</a> &nbsp; <a href="https://github.com/helenkyryliuk/paypilot">See the code</a></p>
+      <ul class="tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Express</li><li>PostgreSQL</li><li>Prisma</li><li>Stripe</li><li>Tailwind CSS</li></ul>
       <div class="pics"><img src="paypilot-landing.jpg" alt="PayPilot landing page"><img src="paypilot-dashboard.jpg" alt="PayPilot revenue dashboard"><img src="paypilot-products.jpg" alt="PayPilot product list"></div></div>
     </details>
     <details name="work">
       <summary><h3>AI agents with guardrails</h3><span>Built into PayPilot</span><i></i></summary>
       <div class="body"><p>When the live app hits an error, an AI agent finds the cause and opens a fix. Payment code is off limits, and a person reviews every change. A second assistant answers questions about sales from AI apps like Claude.</p>
+      <ul class="tags" aria-label="Technologies"><li>Claude Code</li><li>MCP</li><li>GitHub Actions</li><li>Rollbar</li><li>TypeScript</li></ul>
       <div class="pics one"><img src="paypilot-ai.jpg" alt="The Built-in AI section of the PayPilot site"></div></div>
     </details>
     <details name="work">
@@ -119,12 +122,14 @@ footer .by{color:var(--ink);font-weight:500;padding-bottom:3px;background:linear
     </details>
     <details name="work">
       <summary><h3>Timely</h3><span>Frontend, for over five years</span><i></i></summary>
-      <div class="body"><p>I led frontend development for payments: a redesign of the online payment experience, and the Stripe Terminal integration from concept to production. I also helped build a design system, and visited salons to see how people really used the product.</p></div>
+      <div class="body"><p>I led frontend development for payments: a redesign of the online payment experience, and the Stripe Terminal integration from concept to production. I also helped build a design system, and visited salons to see how people really used the product.</p>
+      <ul class="tags" aria-label="Technologies"><li>React</li><li>StencilJS</li><li>Stripe Terminal</li><li>React Hook Form</li><li>React Testing Library</li><li>Jest</li></ul></div>
     </details>
     <details name="work">
       <summary><h3>TH2 Connect</h3><span>Build tool for Microsoft App Center</span><i></i></summary>
-      <div class="body"><p>The team was building many mobile apps for iOS and Android. I designed and built one page where they could start, follow and cancel builds for several apps at once, then send them to testers. I also wrote the guide. Built with React and Node.js in 2019.</p>
+      <div class="body"><p>In 2019, the team was building many mobile apps for iOS and Android. I designed and built one page where they could start, follow and cancel builds for several apps at once, then send them to testers. I also wrote the guide.</p>
       <p><a href="https://github.com/helenkyryliuk/app-center-automation-tool">Read the guide</a></p>
+      <ul class="tags" aria-label="Technologies"><li>React</li><li>Node.js</li><li>REST API</li><li>App Center</li></ul>
       <div class="player">
         <video controls muted loop playsinline preload="none" poster="appcenter-select.jpg" src="appcenter-select.mp4" aria-label="Choose apps and build"></video>
         <div class="steps"><button type="button" data-clip="appcenter-select" aria-pressed="true"><img src="appcenter-select.jpg" alt="" loading="lazy"><span>1. Choose apps and build</span></button><button type="button" data-clip="appcenter-version" aria-pressed="false"><img src="appcenter-version.jpg" alt="" loading="lazy"><span>2. Update the version</span></button><button type="button" data-clip="appcenter-builds" aria-pressed="false"><img src="appcenter-builds.jpg" alt="" loading="lazy"><span>3. Follow the builds</span></button><button type="button" data-clip="appcenter-distribute" aria-pressed="false"><img src="appcenter-distribute.jpg" alt="" loading="lazy"><span>4. Send to testers</span></button></div>
