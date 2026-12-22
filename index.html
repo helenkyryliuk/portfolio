@@ -73,7 +73,7 @@ details[open]::details-content{height:auto;opacity:1}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.about{position:absolute;inset:52% 0 auto;padding-inline:24px;text-align:center;opacity:0}
+.about{position:absolute;inset:51% 0 auto;padding-inline:24px;text-align:center;opacity:0}
 .about b{display:block;font-size:clamp(20px,2.6vw,30px);font-weight:600;letter-spacing:-.02em;margin-bottom:18px}
 .about p{max-width:54ch;margin:auto;color:var(--mute);font-size:clamp(17px,1.7vw,20px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -156,25 +156,25 @@ const $=i=>document.getElementById(i),me=$('me'),cv=$('wall'),c=cv.getContext('2
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),part=(p,a,b)=>clamp((p-a)/(b-a)),ease=t=>t*t*(3-2*t);
 let W,H,size,lines,queued=false;
-const font=()=>`650 ${size}px "Geist Variable", system-ui, sans-serif`;
+const font=()=>`600 ${size}px "Geist Variable", system-ui, sans-serif`;
 function measure(){
   const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
-  const narrow=W<700;lines=narrow?['Helen','Kyryliuk']:['Helen Kyryliuk'];size=narrow?Math.min(W*.215,H*.16):Math.min(W*.125,H*.27,190);
+  const narrow=W<700;lines=narrow?['Helen','Kyryliuk']:['Helen Kyryliuk'];size=clamp(W*.0625,48,80);
 }
 function text(){lines.forEach((l,i)=>c.fillText(l,0,(i-(lines.length-1)/2)*size*1.02+size*.35))}
 function draw(){
   queued=false;
   const p=still.matches?1:clamp(-me.getBoundingClientRect().top/(me.offsetHeight-H));
-  const t=part(p,.1,.6),grad=ease(part(p,.58,.72)),up=ease(part(p,.72,.84));
-  c.font=font();c.letterSpacing=-size*.04+'px';c.textAlign='center';
+  const t=part(p,.1,.6),grad=ease(part(p,.47,.61)),up=ease(part(p,.72,.84));
+  c.font=font();c.letterSpacing=-size*.015+'px';c.textAlign='center';
   // The camera starts inside the stem of the "l" in Helen, then pulls back.
-  c.textAlign='left';const w0=c.measureText(lines[0]).width,lx=-w0/2+c.measureText('He').width+(c.measureText('l').width+size*.04)/2-size*.02,ly=(lines.length>1?-size*.51:0)+size*.02;c.textAlign='center';
+  c.textAlign='left';const w0=c.measureText(lines[0]).width,lx=-w0/2+c.measureText('He').width+c.measureText('l').width/2-size*.0075,ly=(lines.length>1?-size*.51:0)+size*.02;c.textAlign='center';
   const far=Math.max(W/(size*.07),H/(size*.5))*1.25,k=Math.pow(far,1-ease(t)),f=(k-1)/(far-1),hold=Math.pow(f,.35);
   const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
   c.clearRect(0,0,W,H);
   if(t>0){
     c.fillStyle=v('--bg');c.fillRect(0,0,W,H);
-    c.save();c.translate(W/2-lx*k*hold,H/2-ly*k*hold-up*H*.17);c.scale(k,k);
+    c.save();c.translate(W/2-lx*k*hold,H/2-ly*k*hold-up*H*.1);c.scale(k,k);
     c.globalCompositeOperation='destination-out';c.fillStyle='#000';text();
     if(grad){c.globalCompositeOperation='source-over';c.globalAlpha=grad;const g=c.createLinearGradient(-w0/2,0,w0/2,0);g.addColorStop(0,v('--g1'));g.addColorStop(.55,v('--g2'));g.addColorStop(1,v('--g3'));c.fillStyle=g;text()}
     c.restore();
@@ -197,7 +197,7 @@ document.querySelectorAll('.steps button').forEach(b=>b.addEventListener('click'
   v.poster=b.dataset.clip+'.jpg';v.src=b.dataset.clip+'.mp4';v.setAttribute('aria-label',b.textContent);
   if(!still.matches)v.play().catch(()=>{});
 }));
-reset();document.fonts.load('650 100px "Geist Variable"').then(reset);
+reset();document.fonts.load('600 80px "Geist Variable"').then(reset);
 }
 </script>
 </body>
