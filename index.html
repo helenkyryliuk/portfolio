@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-look="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helen Kyryliuk, software developer</title>
+<meta name="description" content="Helen Kyryliuk is a software developer who builds web apps, and AI agents that help look after them.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css">
+<script>if(/Mac|iPhone|iPad/.test(navigator.platform))document.documentElement.dataset.apple="";try{if(localStorage.look==="light")document.documentElement.dataset.look="light"}catch{}</script>
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f5f3f8;--ink:#17131f;--mute:#5f5a6b;--line:#e4e0ea;--g1:#4b3bc4;--g2:#b02f8c;--g3:#d9502f}
+:root[data-look=dark]{color-scheme:dark;--bg:#0c0a12;--soft:#17141f;--ink:#f6f3fa;--mute:#aaa4b8;--line:#2b2636;--g1:#a99bff;--g2:#f58acb;--g3:#ffab7d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Geist Variable",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(20px,4vw)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:66px}
+nav{display:flex;align-items:center;gap:27px}
+header a,footer a{text-decoration:none;font-size:16px}
+nav a{color:var(--mute);padding:10px 0}
+nav a:hover,.ghl:hover{color:var(--ink)}
+.brand{color:var(--ink);font-weight:600;letter-spacing:-.025em}header .brand,footer .brand{font-size:20px}
+/* Small text needs 4.5:1 contrast, so on white the orange is a touch darker here. */
+[data-look=light] :is(.brand,.by){--g3:#c9441f}
+/* Names fade into the gradient on hover, keyboard focus and tap. */
+.brand,summary h3{background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3)) no-repeat 0 0/0 100%;background-clip:text;-webkit-background-clip:text;transition:color .3s,background-size 0s .3s}
+summary h3{padding-bottom:.16em;margin-bottom:-.16em}
+.brand:is(:hover,:focus-visible,:active),summary:is(:focus-visible,:active) h3{color:transparent;background-size:100% 100%;transition:color .3s,background-size 0s}
+@media(hover:hover){summary:hover h3{color:transparent;background-size:100% 100%;transition:color .3s,background-size 0s}}
+.sky{position:relative;flex:none;width:44px;height:44px;margin-inline:-16px -11px;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer;transition:color .2s,background .2s}.sky:hover{color:var(--ink);background:var(--soft)}
+.sky svg{position:absolute;inset:11px;width:22px;height:22px;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .3s}
+[data-look=dark] .moon,[data-look=light] .sun{opacity:0;transform:rotate(-90deg) scale(.4)}
+.gh,.ghl{display:inline-flex;align-items:center;gap:9px}.gh svg,.ghl svg{width:18px;height:18px}
+nav .gh{color:var(--ink);font-weight:600;line-height:1.4;padding:7px 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);transition:background .15s}nav .gh:hover{background:var(--soft)}
+.grad{display:block;width:fit-content;padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3));background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero{padding-block:clamp(56px,11vh,120px) clamp(36px,6vh,64px)}
+/* Apple devices show their own San Francisco font here; others show Geist. */
+[data-apple] .hero h1{font-family:system-ui,-apple-system,sans-serif}
+/* In the dark look, one gradient runs through the whole headline. */
+[data-look=dark] .hero h1{width:fit-content;padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3));background-clip:text;-webkit-background-clip:text;color:transparent}[data-look=dark] .grad{background:none}
+.hero h1{font-weight:650;font-size:clamp(54px,9.6vw,122px);line-height:1.03;letter-spacing:-.04em}
+.hero p{margin-top:24px;font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:46ch}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:20px;padding:26px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:clamp(26px,4vw,44px)}
+summary span{color:var(--mute);margin-left:auto;text-align:right;font-size:16px}
+summary i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);position:relative;transition:background .2s}
+summary i::before,summary i::after{content:"";position:absolute;inset:21px 14px;background:var(--ink);border-radius:2px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+summary i::after{transform:rotate(90deg)}
+details[open] summary i::after{transform:none}
+summary:hover i{background:var(--line)}
+:focus-visible{outline:3px solid var(--g2);outline-offset:4px;border-radius:8px}
+:root{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;opacity:0;transition:height .55s cubic-bezier(.16,1,.3,1),opacity .4s,content-visibility .55s allow-discrete}
+details[open]::details-content{height:auto;opacity:1}
+.body{padding-bottom:40px}
+.body p{max-width:62ch;color:var(--mute)}
+.body p+p{margin-top:12px}
+.pics{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:26px}
+.pics img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;border:1px solid var(--line);display:block}
+.pics img:first-child{grid-row:span 2;aspect-ratio:16/10}
+.pics.one{grid-template-columns:1fr}.pics.one img{aspect-ratio:auto}
+.player{max-width:860px;margin-top:28px}.player video{display:block;width:100%;aspect-ratio:1200/858;border-radius:18px;border:1px solid var(--line);background:var(--soft)}
+.steps{display:grid;align-items:start;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.steps button{all:unset;box-sizing:border-box;cursor:pointer;color:var(--mute);font-size:15px;line-height:1.35}.steps img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px var(--line);opacity:.6;transition:opacity .25s,box-shadow .25s}.steps span{display:block;margin-top:9px}.steps button:hover img,.steps button[aria-pressed=true] img{opacity:1}.steps button[aria-pressed=true]{color:var(--ink)}.steps button[aria-pressed=true] img{box-shadow:0 0 0 2.5px var(--ink)}.steps button:focus-visible img{box-shadow:0 0 0 3px #7c5cff}
+#me{height:430vh;margin-top:clamp(70px,12vh,140px);position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.about{position:absolute;inset:52% 0 auto;padding-inline:24px;text-align:center;opacity:0}
+.about b{display:block;font-size:clamp(20px,2.6vw,30px);font-weight:600;letter-spacing:-.02em;margin-bottom:18px}
+.about p{max-width:54ch;margin:auto;color:var(--mute);font-size:clamp(17px,1.7vw,20px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.coffee{text-align:center;padding-block:clamp(60px,12vh,130px)}
+.coffee svg{width:120px;height:130px;color:var(--ink)}
+.coffee h2{font-size:clamp(36px,6vw,68px);margin-top:16px}
+.coffee p{max-width:44ch;margin:20px auto 32px;color:var(--mute);font-size:clamp(18px,2vw,21px)}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:15px 28px;border-radius:99px}
+.steam{animation:steam 3.6s ease-in-out infinite}.steam:nth-of-type(2){animation-delay:.7s}.steam:nth-of-type(3){animation-delay:1.4s}
+@keyframes steam{0%,100%{opacity:.15;transform:translateY(5px)}50%{opacity:.8;transform:translateY(-3px)}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:16px;padding-block:36px;}footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}
+/* Here the name keeps its colour and only the underline turns into the gradient. */
+footer .by{color:var(--ink);font-weight:500;padding-bottom:3px;background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3)) no-repeat 0 100%/0 2px,linear-gradient(var(--line),var(--line)) no-repeat 0 100%/100% 1px;transition:background-size .35s cubic-bezier(.16,1,.3,1)}footer .by:is(:hover,:focus-visible,:active){background-size:100% 2px,100% 1px}
+@media(max-width:700px){nav a:not(.gh){display:none}nav{gap:22px}footer .wrap{flex-direction:column}summary span{display:none}summary i{margin-left:auto}.pics{grid-template-columns:1fr 1fr}.pics img:first-child{grid-column:span 2;grid-row:auto}.pics.one{grid-template-columns:1fr}.pics.one img{grid-column:auto}.steps{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}#me{height:100svh}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://www.linkedin.com/in/helenkyryliuk/" target="_blank" rel="noreferrer">Helen Kyryliuk</a><nav aria-label="Main"><a href="#work">Projects</a><a href="#me">About</a><a href="#coffee">Coffee?</a><a class="gh" href="https://github.com/helenkyryliuk" target="_blank" rel="noreferrer"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><button class="sky" id="sky" type="button"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 14.200A8.700 8.700 0 0 1 9.800 3.500a8.700 8.700 0 1 0 10.700 10.700z"/></svg></button></nav></div></header>
+<main>
+<div class="wrap">
+  <section class="hero">
+    <h1>Software that <span class="grad">feels easy to use.</span></h1>
+    <p>I'm Helen, a software developer. I build web apps, and AI agents that help look after them.</p>
+  </section>
+  <section id="work" aria-label="Projects">
+    <details name="work" open>
+      <summary><h3>PayPilot</h3><span>Payment links for creators</span><i></i></summary>
+      <div class="body"><p>A creator makes a link, a buyer pays through Stripe, and the payment shows up in the creator's dashboard. Built with React, TypeScript, Express and PostgreSQL.</p>
+      <p><a href="https://paypilot-nz.vercel.app">Open the live demo</a> &nbsp; <a href="https://github.com/helenkyryliuk/paypilot">See the code</a></p>
+      <div class="pics"><img src="paypilot-landing.jpg" alt="PayPilot landing page"><img src="paypilot-dashboard.jpg" alt="PayPilot revenue dashboard"><img src="paypilot-products.jpg" alt="PayPilot product list"></div></div>
+    </details>
+    <details name="work">
+      <summary><h3>AI agents with guardrails</h3><span>Built into PayPilot</span><i></i></summary>
+      <div class="body"><p>When the live app hits an error, an AI agent finds the cause and opens a fix. Payment code is off limits, and a person reviews every change. A second assistant answers questions about sales from AI apps like Claude.</p>
+      <div class="pics one"><img src="paypilot-ai.jpg" alt="The Built-in AI section of the PayPilot site"></div></div>
+    </details>
+    <details name="work">
+      <summary><h3>The Wild Fields</h3><span>A card game by Porohy Games</span><i></i></summary>
+      <div class="body"><p>I built the game's main tutorial system, improved the main menu, and researched players, pricing and languages. As a native speaker, I also checked the Ukrainian translation.</p></div>
+    </details>
+    <details name="work">
+      <summary><h3>Timely</h3><span>Frontend, for over five years</span><i></i></summary>
+      <div class="body"><p>I led frontend development for payments: a redesign of the online payment experience, and the Stripe Terminal integration from concept to production. I also helped build a design system, and visited salons to see how people really used the product.</p></div>
+    </details>
+    <details name="work">
+      <summary><h3>TH2 Connect</h3><span>Build tool for Microsoft App Center</span><i></i></summary>
+      <div class="body"><p>The team was building many mobile apps for iOS and Android. I designed and built one page where they could start, follow and cancel builds for several apps at once, then send them to testers. I also wrote the guide. Built with React and Node.js in 2019.</p>
+      <p><a href="https://github.com/helenkyryliuk/app-center-automation-tool">Read the guide</a></p>
+      <div class="player">
+        <video controls muted loop playsinline preload="none" poster="appcenter-select.jpg" src="appcenter-select.mp4" aria-label="Choose apps and build"></video>
+        <div class="steps"><button type="button" data-clip="appcenter-select" aria-pressed="true"><img src="appcenter-select.jpg" alt="" loading="lazy"><span>1. Choose apps and build</span></button><button type="button" data-clip="appcenter-version" aria-pressed="false"><img src="appcenter-version.jpg" alt="" loading="lazy"><span>2. Update the version</span></button><button type="button" data-clip="appcenter-builds" aria-pressed="false"><img src="appcenter-builds.jpg" alt="" loading="lazy"><span>3. Follow the builds</span></button><button type="button" data-clip="appcenter-distribute" aria-pressed="false"><img src="appcenter-distribute.jpg" alt="" loading="lazy"><span>4. Send to testers</span></button></div>
+      </div></div>
+    </details>
+  </section>
+</div>
+<section id="me">
+  <div class="stage">
+    <img id="photo" src="nature.jpg" alt="Field of lupins beside a mountain lake at sunrise">
+    <canvas id="wall" aria-hidden="true"></canvas>
+    <h2 class="sr">Helen Kyryliuk</h2>
+    <div class="about" id="about"><b>Software developer. AI agent builder.</b><p>I like products that feel calm and clear, and I like handing the boring parts to AI, as long as a person has the last word.</p></div>
+  </div>
+</section>
+<section class="coffee wrap" id="coffee">
+  <svg viewBox="0 0 120 130" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="steam" d="M40 42c-7-9 7-15 0-26"/><path class="steam" d="M57 42c-7-9 7-15 0-26"/><path class="steam" d="M74 42c-7-9 7-15 0-26"/>
+    <path d="M22 56h70v26a30 30 0 0 1-30 30H52a30 30 0 0 1-30-30z"/><path d="M92 63h5a13 13 0 0 1 0 26h-6"/><path d="M14 124h86"/>
+    <path d="M57 93c-9-6-13-10-13-15a6.500 6.500 0 0 1 13-2 6.500 6.500 0 0 1 13 2c0 5-4 9-13 15z" fill="var(--g2)" stroke="none"/>
+  </svg>
+  <h2>Fancy a coffee?</h2>
+  <p>I'm always happy to meet over a hot drink and talk about ideas and opportunities.</p>
+  <a class="btn" href="https://www.linkedin.com/in/helenkyryliuk/">Yes, let's catch up</a>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="https://www.linkedin.com/in/helenkyryliuk/" target="_blank" rel="noreferrer">Helen Kyryliuk</a><p>Designed and built by <a class="by" href="https://www.linkedin.com/in/helenkyryliuk/" target="_blank" rel="noreferrer">Helen Kyryliuk</a></p><a class="ghl" href="https://github.com/helenkyryliuk" target="_blank" rel="noreferrer"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),me=$('me'),cv=$('wall'),c=cv.getContext('2d'),photo=$('photo'),about=$('about');
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),part=(p,a,b)=>clamp((p-a)/(b-a)),ease=t=>t*t*(3-2*t);
+let W,H,size,lines,queued=false;
+const font=()=>`650 ${size}px "Geist Variable", system-ui, sans-serif`;
+function measure(){
+  const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+  const narrow=W<700;lines=narrow?['Helen','Kyryliuk']:['Helen Kyryliuk'];size=narrow?Math.min(W*.215,H*.16):Math.min(W*.125,H*.27,190);
+}
+function text(){lines.forEach((l,i)=>c.fillText(l,0,(i-(lines.length-1)/2)*size*1.02+size*.35))}
+function draw(){
+  queued=false;
+  const p=still.matches?1:clamp(-me.getBoundingClientRect().top/(me.offsetHeight-H));
+  const t=part(p,.1,.6),grad=ease(part(p,.58,.72)),up=ease(part(p,.72,.84));
+  c.font=font();c.letterSpacing=-size*.04+'px';c.textAlign='center';
+  // The camera starts inside the stem of the "l" in Helen, then pulls back.
+  c.textAlign='left';const w0=c.measureText(lines[0]).width,lx=-w0/2+c.measureText('He').width+(c.measureText('l').width+size*.04)/2-size*.02,ly=(lines.length>1?-size*.51:0)+size*.02;c.textAlign='center';
+  const far=Math.max(W/(size*.07),H/(size*.5))*1.25,k=Math.pow(far,1-ease(t)),f=(k-1)/(far-1),hold=Math.pow(f,.35);
+  const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
+  c.clearRect(0,0,W,H);
+  if(t>0){
+    c.fillStyle=v('--bg');c.fillRect(0,0,W,H);
+    c.save();c.translate(W/2-lx*k*hold,H/2-ly*k*hold-up*H*.17);c.scale(k,k);
+    c.globalCompositeOperation='destination-out';c.fillStyle='#000';text();
+    if(grad){c.globalCompositeOperation='source-over';c.globalAlpha=grad;const g=c.createLinearGradient(-w0/2,0,w0/2,0);g.addColorStop(0,v('--g1'));g.addColorStop(.55,v('--g2'));g.addColorStop(1,v('--g3'));c.fillStyle=g;text()}
+    c.restore();
+  }
+  photo.style.transform=`scale(${1.18-.18*part(p,0,.6)})`;photo.style.visibility=grad===1?'hidden':'';
+  const a=part(p,.78,.9);about.style.opacity=a;about.style.transform=`translateY(${(1-ease(a))*24}px)`;
+}
+const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
+const reset=()=>{measure();ask()};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',reset);still.addEventListener('change',reset);
+// The sun/moon button swaps the look and remembers it for the next visit.
+const root=document.documentElement,sky=$('sky'),label=()=>{sky.ariaLabel=sky.title=root.dataset.look==='dark'?'Switch to light':'Switch to dark'};
+sky.onclick=()=>{root.dataset.look=root.dataset.look==='dark'?'light':'dark';try{localStorage.look=root.dataset.look}catch{}label();ask()};label();
+// Recordings play while their project is open, unless motion is reduced.
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>d.querySelectorAll('video').forEach(v=>d.open&&!still.matches?v.play().catch(()=>{}):v.pause())));
+// Choosing a step swaps the recording in the large player.
+document.querySelectorAll('.steps button').forEach(b=>b.addEventListener('click',()=>{
+  const v=b.closest('.player').querySelector('video');
+  b.parentNode.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  v.poster=b.dataset.clip+'.jpg';v.src=b.dataset.clip+'.mp4';v.setAttribute('aria-label',b.textContent);
+  if(!still.matches)v.play().catch(()=>{});
+}));
+reset();document.fonts.load('650 100px "Geist Variable"').then(reset);
+}
+</script>
+</body>
+</html>
