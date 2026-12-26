@@ -37,10 +37,8 @@ nav a:hover,.ghl:hover{color:var(--ink)}
 /* Small text needs 4.5:1 contrast, so on white the orange is a touch darker here. */
 [data-look=light] :is(.brand,.by){--g3:#c9441f}
 /* Names fade into the gradient on hover, keyboard focus and tap. */
-.brand,summary h3{background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3)) no-repeat 0 0/0 100%;background-clip:text;-webkit-background-clip:text;transition:color .3s,background-size 0s .3s}
-summary h3{padding-bottom:.16em;margin-bottom:-.16em;background-image:linear-gradient(90deg,var(--big))}
-.brand:is(:hover,:focus-visible,:active),summary:is(:focus-visible,:active) h3{color:transparent;background-size:100% 100%;transition:color .3s,background-size 0s}
-@media(hover:hover){summary:hover h3{color:transparent;background-size:100% 100%;transition:color .3s,background-size 0s}}
+.brand{background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3)) no-repeat 0 0/0 100%;background-clip:text;-webkit-background-clip:text;transition:color .3s,background-size 0s .3s}
+.brand:is(:hover,:focus-visible,:active){color:transparent;background-size:100% 100%;transition:color .3s,background-size 0s}
 .sky{position:relative;flex:none;width:44px;height:44px;margin-inline:-16px -11px;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer;transition:color .2s,background .2s}.sky:hover{color:var(--ink);background:var(--soft)}
 .sky svg{position:absolute;inset:11px;width:22px;height:22px;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .3s}
 [data-look=dark] .moon,[data-look=light] .sun{opacity:0;transform:rotate(-90deg) scale(.4)}
@@ -61,32 +59,16 @@ nav .gh{color:var(--ink);font-weight:600;line-height:1.4;padding:8px 17px;border
 .hero{overflow-anchor:none}
 @keyframes rise{from{translate:0 30px}}
 @keyframes fade{from{opacity:0}}
-details{border-top:1px solid var(--line)}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{display:flex;align-items:center;gap:20px;padding:26px 0;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary h3{font-size:clamp(24px,3vw,34px)}
-/* The button on the right: what the project is, and a plus. The whole row is clickable. */
-.more{flex:none;display:inline-flex;align-items:center;gap:12px;margin-left:auto;padding:12px 18px 12px 22px;border-radius:99px;background:var(--pill);font-size:16px;font-weight:500;line-height:1.4;transition:background .2s}
-.more i{flex:none;width:14px;height:14px;position:relative}
-.more i::before,.more i::after{content:"";position:absolute;inset:6px 0;background:currentColor;border-radius:2px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
-.more i::after{transform:rotate(90deg)}
-details[open] .more i::after{transform:none}
-summary:hover .more{background:var(--line)}
 :focus-visible{outline:3px solid var(--g2);outline-offset:4px;border-radius:8px}
-:root{interpolate-size:allow-keywords}
-details::details-content{height:0;overflow:clip;opacity:0;transition:height .55s cubic-bezier(.16,1,.3,1),opacity .4s,content-visibility .55s allow-discrete}
-details[open]::details-content{height:auto;opacity:1}
-.body{padding-bottom:40px}
-.body p{max-width:62ch;color:var(--mute)}
-.body p+p{margin-top:12px}
+/* Experience and projects: years on the left, everything else on the right. */
+.its{list-style:none;margin:0 -28px;padding:0}
+.it{display:grid;grid-template-columns:120px 1fr;gap:0 40px;padding:28px;border:1px solid transparent;border-radius:18px;transition:background .25s,border-color .25s,opacity .25s}
+.it h3{width:fit-content;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.3}.it h3 a{text-decoration:none}
+.it svg{width:20px;height:20px;margin-left:6px;vertical-align:-2px;color:var(--mute);transition:transform .25s,color .25s}
+.it p{max-width:64ch;color:var(--mute)}.it .yr{font-size:15px;line-height:31px}.it .role{margin:2px 0 10px;font-size:16px;font-weight:500;color:var(--ink)}.it .code{margin-top:10px}
+/* Pointing at one item lights it up and dims the others. */
+@media(hover:hover){.its:hover .it:not(:hover){opacity:.45}.it:hover{background:var(--soft);border-color:var(--line)}.it:hover h3{background:linear-gradient(90deg,var(--big));background-clip:text;-webkit-background-clip:text;color:transparent}.it:hover h3 svg{color:var(--g2);transform:translate(3px,-3px)}}
 .tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0}.tags li{font-size:14px;font-weight:500;line-height:1.4;padding:5px 13px;border-radius:99px;color:var(--g1);background:color-mix(in srgb,var(--g1) 12%,var(--bg))}
-.pics{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:26px}
-.pics img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;border:1px solid var(--line);display:block}
-.pics img:first-child{grid-row:span 2;aspect-ratio:16/10}
-.pics.one{grid-template-columns:1fr}.pics.one img{aspect-ratio:auto}
-.player{max-width:860px;margin-top:28px}.player video{display:block;width:100%;aspect-ratio:1200/858;border-radius:18px;border:1px solid var(--line);background:var(--soft)}
-.steps{display:grid;align-items:start;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.steps button{all:unset;box-sizing:border-box;cursor:pointer;color:var(--mute);font-size:15px;line-height:1.35}.steps img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px var(--line);opacity:.6;transition:opacity .25s,box-shadow .25s}.steps span{display:block;margin-top:9px}.steps button:hover img,.steps button[aria-pressed=true] img{opacity:1}.steps button[aria-pressed=true]{color:var(--ink)}.steps button[aria-pressed=true] img{box-shadow:0 0 0 2.5px var(--ink)}.steps button:focus-visible img{box-shadow:0 0 0 3px #7c5cff}
 #me{height:340vh;margin-top:clamp(70px,12vh,140px);position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
@@ -159,13 +141,13 @@ footer .by{color:var(--ink);font-weight:500;padding-bottom:3px;background:linear
 .lap .base{transform:none;opacity:1;transition:transform var(--t),opacity .5s .5s}
 @media(max-width:860px){.show{grid-template-columns:1fr}.dv{grid-area:auto}.caps{text-align:center}.caps strong,.caps p{margin-inline:auto}.ctl{justify-content:center;margin:8px 0 0}}
 .sec{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:var(--mute);margin-bottom:16px}
-#experience{margin-top:clamp(48px,8vh,84px)}
-@media(max-width:700px){nav a:not(.gh){display:none}nav{gap:22px}footer .wrap{flex-direction:column}summary{flex-direction:column;align-items:flex-start;gap:14px;padding:24px 0}.more{margin-left:0}.pics{grid-template-columns:1fr 1fr}.pics img:first-child{grid-column:span 2;grid-row:auto}.pics.one{grid-template-columns:1fr}.pics.one img{grid-column:auto}.steps{grid-template-columns:1fr 1fr}}
+#work{margin-top:clamp(48px,8vh,84px)}
+@media(max-width:700px){nav a:not(.gh){display:none}nav{gap:22px}footer .wrap{flex-direction:column}.its{margin-inline:0}.it{grid-template-columns:1fr;padding:22px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#me{height:100svh}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="https://www.linkedin.com/in/helenkyryliuk/" target="_blank" rel="noreferrer">Helen Kyryliuk</a><nav aria-label="Main"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#me">About</a><a class="gh" href="https://github.com/helenkyryliuk" target="_blank" rel="noreferrer"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><button class="sky" id="sky" type="button"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 14.200A8.700 8.700 0 0 1 9.800 3.500a8.700 8.700 0 1 0 10.700 10.700z"/></svg></button></nav></div></header>
+<header><div class="wrap"><a class="brand" href="https://www.linkedin.com/in/helenkyryliuk/" target="_blank" rel="noreferrer">Helen Kyryliuk</a><nav aria-label="Main"><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#me">About</a><a class="gh" href="https://github.com/helenkyryliuk" target="_blank" rel="noreferrer"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><button class="sky" id="sky" type="button"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 14.200A8.700 8.700 0 0 1 9.800 3.500a8.700 8.700 0 1 0 10.700 10.700z"/></svg></button></nav></div></header>
 <main>
 <div class="wrap">
   <section class="hero">
@@ -178,44 +160,46 @@ footer .by{color:var(--ink);font-weight:500;padding-bottom:3px;background:linear
     <ul class="caps"><li class=on><strong>Easy to pay</strong><p>A buyer opens a link, sees the price and pays through Stripe.</p></li><li><strong>Clear at a glance</strong><p>Sales, trends and products together on one dashboard.</p></li><li><strong>Accessible</strong><p>The same dashboard on a phone, with readable text and clear contrast.</p></li><li><strong>AI with limits</strong><p>An AI agent writes the fix. A person reviews every change.</p></li></ul>
     <div class="ctl"><ul class="picks"><li><button type="button" aria-label="Show: Easy to pay" aria-current="true"></button></li><li><button type="button" aria-label="Show: Clear at a glance" aria-current="false"></button></li><li><button type="button" aria-label="Show: Accessible" aria-current="false"></button></li><li><button type="button" aria-label="Show: AI with limits" aria-current="false"></button></li></ul><button type="button" class="play" aria-label="Pause animation"><svg class="stop" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="3.6" height="12" rx="1.2"/><rect x="10.4" y="3" width="3.6" height="12" rx="1.2"/></svg><svg class="go" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5 3.4v11.2a.8.8 0 0 0 1.2.7l9-5.6a.8.8 0 0 0 0-1.4l-9-5.6A.8.8 0 0 0 5 3.4z"/></svg></button></div>
   </div>
-  <section id="work" aria-labelledby="t-work">
-    <h2 class="sec" id="t-work">Projects</h2>
-    <details name="work">
-      <summary><h3>PayPilot</h3><span class="more">Payment links for creators<i></i></span></summary>
-      <div class="body"><p>A creator makes a link, a buyer pays through Stripe, and the payment shows up in the creator's dashboard.</p>
-      <p><a href="https://paypilot-nz.vercel.app">Open the live demo</a> &nbsp; <a href="https://github.com/helenkyryliuk/paypilot">See the code</a></p>
-      <ul class="tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Express</li><li>PostgreSQL</li><li>Prisma</li><li>Stripe</li><li>Tailwind CSS</li></ul>
-      <div class="pics"><img src="paypilot-landing.jpg" alt="PayPilot landing page"><img src="paypilot-dashboard.jpg" alt="PayPilot revenue dashboard"><img src="paypilot-products.jpg" alt="PayPilot product list"></div></div>
-    </details>
-    <details name="work">
-      <summary><h3>AI agents with guardrails</h3><span class="more">Built into PayPilot<i></i></span></summary>
-      <div class="body"><p>When the live app hits an error, an AI agent finds the cause and opens a fix. Payment code is off limits, and a person reviews every change. A second assistant answers questions about sales from AI apps like Claude.</p>
-      <ul class="tags" aria-label="Technologies"><li>Claude Code</li><li>MCP</li><li>GitHub Actions</li><li>Rollbar</li><li>TypeScript</li></ul>
-      <div class="pics one"><img src="paypilot-ai.jpg" alt="The Built-in AI section of the PayPilot site"></div></div>
-    </details>
-  </section>
   <section id="experience" aria-labelledby="t-exp">
     <h2 class="sec" id="t-exp">Experience</h2>
-    <details name="work">
-      <summary><h3>The Wild Fields</h3><span class="more">A card game by Porohy Games<i></i></span></summary>
-      <div class="body"><p>I built the game's main tutorial system, improved the main menu, and researched players, pricing and languages. As a native speaker, I also checked the Ukrainian translation.</p>
-      <ul class="tags" aria-label="Technologies"><li>Claude Code</li></ul></div>
-    </details>
-    <details name="work">
-      <summary><h3>Timely</h3><span class="more">Frontend, for over five years<i></i></span></summary>
-      <div class="body"><p>I led frontend development for payments: a redesign of the online payment experience, and the Stripe Terminal integration from concept to production. I also helped build a design system, and visited salons to see how people really used the product.</p>
-      <ul class="tags" aria-label="Technologies"><li>React</li><li>StencilJS</li><li>Stripe Terminal</li><li>React Hook Form</li><li>React Testing Library</li><li>Jest</li></ul></div>
-    </details>
-    <details name="work">
-      <summary><h3>TH2 Connect</h3><span class="more">Build tool for Microsoft App Center<i></i></span></summary>
-      <div class="body"><p>In 2019, the team was building many mobile apps for iOS and Android. I designed and built one page where they could start, follow and cancel builds for several apps at once, then send them to testers. I also wrote the guide.</p>
-      <p><a href="https://github.com/helenkyryliuk/app-center-automation-tool">Read the guide</a></p>
-      <ul class="tags" aria-label="Technologies"><li>React</li><li>Node.js</li><li>REST API</li><li>App Center</li></ul>
-      <div class="player">
-        <video controls muted loop playsinline preload="none" poster="appcenter-select.jpg" src="appcenter-select.mp4" aria-label="Choose apps and build"></video>
-        <div class="steps"><button type="button" data-clip="appcenter-select" aria-pressed="true"><img src="appcenter-select.jpg" alt="" loading="lazy"><span>1. Choose apps and build</span></button><button type="button" data-clip="appcenter-version" aria-pressed="false"><img src="appcenter-version.jpg" alt="" loading="lazy"><span>2. Update the version</span></button><button type="button" data-clip="appcenter-builds" aria-pressed="false"><img src="appcenter-builds.jpg" alt="" loading="lazy"><span>3. Follow the builds</span></button><button type="button" data-clip="appcenter-distribute" aria-pressed="false"><img src="appcenter-distribute.jpg" alt="" loading="lazy"><span>4. Send to testers</span></button></div>
-      </div></div>
-    </details>
+    <ul class="its">
+      <li class="it"><p class="yr"></p><div>
+        <h3>The Wild Fields</h3>
+        <p class="role">A card game by Porohy Games</p>
+        <p>I built the game's main tutorial system, improved the main menu, and researched players, pricing and languages. As a native speaker, I also checked the Ukrainian translation.</p>
+        <ul class="tags" aria-label="Technologies"><li>Claude Code</li></ul>
+      </div></li>
+      <li class="it"><p class="yr"></p><div>
+        <h3>Timely</h3>
+        <p class="role">Frontend, for over five years</p>
+        <p>I led frontend development for payments: a redesign of the online payment experience, and the Stripe Terminal integration from concept to production. I also helped build a design system, and visited salons to see how people really used the product.</p>
+        <ul class="tags" aria-label="Technologies"><li>React</li><li>StencilJS</li><li>Stripe Terminal</li><li>React Hook Form</li><li>React Testing Library</li><li>Jest</li></ul>
+      </div></li>
+      <li class="it"><p class="yr">2019</p><div>
+        <h3><a href="https://github.com/helenkyryliuk/app-center-automation-tool">TH2 Connect<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7.500 6H14v6.500"/></svg></a></h3>
+        <p class="role">Build tool for Microsoft App Center</p>
+        <p>In 2019, the team was building many mobile apps for iOS and Android. I designed and built one page where they could start, follow and cancel builds for several apps at once, then send them to testers. I also wrote the guide.</p>
+        <ul class="tags" aria-label="Technologies"><li>React</li><li>Node.js</li><li>REST API</li><li>App Center</li></ul>
+      </div></li>
+    </ul>
+  </section>
+  <section id="work" aria-labelledby="t-work">
+    <h2 class="sec" id="t-work">Projects</h2>
+    <ul class="its">
+      <li class="it"><p class="yr">2026</p><div>
+        <h3><a href="https://paypilot-nz.vercel.app">PayPilot<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7.500 6H14v6.500"/></svg></a></h3>
+        <p class="role">Payment links for creators</p>
+        <p>A creator makes a link, a buyer pays through Stripe, and the payment shows up in the creator's dashboard.</p>
+        <p class="code"><a href="https://github.com/helenkyryliuk/paypilot">See the code</a></p>
+        <ul class="tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Express</li><li>PostgreSQL</li><li>Prisma</li><li>Stripe</li><li>Tailwind CSS</li></ul>
+      </div></li>
+      <li class="it"><p class="yr">2026</p><div>
+        <h3>AI agents with guardrails</h3>
+        <p class="role">Built into PayPilot</p>
+        <p>When the live app hits an error, an AI agent finds the cause and opens a fix. Payment code is off limits, and a person reviews every change. A second assistant answers questions about sales from AI apps like Claude.</p>
+        <ul class="tags" aria-label="Technologies"><li>Claude Code</li><li>MCP</li><li>GitHub Actions</li><li>Rollbar</li><li>TypeScript</li></ul>
+      </div></li>
+    </ul>
   </section>
 </div>
 <section id="me">
@@ -278,15 +262,6 @@ addEventListener('scroll',ask,{passive:true});addEventListener('resize',reset);s
 // The sun/moon button swaps the look and remembers it for the next visit.
 const root=document.documentElement,sky=$('sky'),label=()=>{sky.ariaLabel=sky.title=root.dataset.look==='dark'?'Switch to light':'Switch to dark'};
 sky.onclick=()=>{root.dataset.look=root.dataset.look==='dark'?'light':'dark';try{localStorage.look=root.dataset.look}catch{}label();ask()};label();
-// Recordings play while their project is open, unless motion is reduced.
-document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>d.querySelectorAll('video').forEach(v=>d.open&&!still.matches?v.play().catch(()=>{}):v.pause())));
-// Choosing a step swaps the recording in the large player.
-document.querySelectorAll('.steps button').forEach(b=>b.addEventListener('click',()=>{
-  const v=b.closest('.player').querySelector('video');
-  b.parentNode.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));
-  v.poster=b.dataset.clip+'.jpg';v.src=b.dataset.clip+'.mp4';v.setAttribute('aria-label',b.textContent);
-  if(!still.matches)v.play().catch(()=>{});
-}));
 reset();document.fonts.load('600 80px "Geist Variable"').then(reset);
 }
 </script>
