@@ -73,7 +73,7 @@ details[open]::details-content{height:auto;opacity:1}
 .pics.one{grid-template-columns:1fr}.pics.one img{aspect-ratio:auto}
 .player{max-width:860px;margin-top:28px}.player video{display:block;width:100%;aspect-ratio:1200/858;border-radius:18px;border:1px solid var(--line);background:var(--soft)}
 .steps{display:grid;align-items:start;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.steps button{all:unset;box-sizing:border-box;cursor:pointer;color:var(--mute);font-size:15px;line-height:1.35}.steps img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px var(--line);opacity:.6;transition:opacity .25s,box-shadow .25s}.steps span{display:block;margin-top:9px}.steps button:hover img,.steps button[aria-pressed=true] img{opacity:1}.steps button[aria-pressed=true]{color:var(--ink)}.steps button[aria-pressed=true] img{box-shadow:0 0 0 2.5px var(--ink)}.steps button:focus-visible img{box-shadow:0 0 0 3px #7c5cff}
-#me{height:430vh;margin-top:clamp(70px,12vh,140px);position:relative}
+#me{height:340vh;margin-top:clamp(70px,12vh,140px);position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -184,11 +184,12 @@ function text(){lines.forEach((l,i)=>c.fillText(l,0,(i-(lines.length-1)/2)*size*
 function draw(){
   queued=false;
   const p=still.matches?1:clamp(-me.getBoundingClientRect().top/(me.offsetHeight-H));
-  const t=part(p,.1,.6),grad=ease(part(p,.47,.61)),up=ease(part(p,.72,.84));
+  // The zoom is quick at first, so a small scroll already shows letters, and then it slows down.
+  const t=1-(1-part(p,.01,.5))**2,grad=ease(part(p,.34,.5)),up=ease(part(p,.65,.81));
   c.font=font();c.letterSpacing=-size*.015+'px';c.textAlign='center';
-  // The camera starts inside the stem of the "l" in Helen, then pulls back.
-  c.textAlign='left';const w0=c.measureText(lines[0]).width,lx=-w0/2+c.measureText('He').width+c.measureText('l').width/2-size*.0075,ly=(lines.length>1?-size*.51:0)+size*.02;c.textAlign='center';
-  const far=Math.max(W/(size*.07),H/(size*.5))*1.25,k=Math.pow(far,1-ease(t)),f=(k-1)/(far-1),hold=Math.pow(f,.35);
+  // The camera starts inside the round left side of the second "e" in Helen, then pulls back.
+  c.textAlign='left';const w0=c.measureText(lines[0]).width,lx=-w0/2+c.measureText('Hel').width+size*.105,ly=(lines.length>1?-size*.51:0)-size*.035;c.textAlign='center';
+  const far=Math.max(W/(size*.075),H/(size*.1))*1.25,k=Math.pow(far,1-t),hold=1-ease(part(t,.45,1));
   const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
   // Set the scale on every frame: the browser can reset the canvas, for example when the graphics card restarts.
   c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.clearRect(0,0,W,H);
@@ -199,8 +200,8 @@ function draw(){
     if(grad){c.globalCompositeOperation='source-over';c.globalAlpha=grad;const g=c.createLinearGradient(-w0/2,0,w0/2,0);v('--big').split(',').forEach((x,i)=>g.addColorStop(i/2,x.trim()));c.fillStyle=g;text()}
     c.restore();
   }
-  photo.style.transform=`scale(${1.18-.18*part(p,0,.6)})`;photo.style.visibility=grad===1?'hidden':'';
-  const a=part(p,.78,.9);about.style.opacity=a;about.style.transform=`translateY(${(1-ease(a))*24}px)`;
+  photo.style.transform=`scale(${1.18-.18*part(p,0,.5)})`;photo.style.visibility=grad===1?'hidden':'';
+  const a=part(p,.73,.9);about.style.opacity=a;about.style.transform=`translateY(${(1-ease(a))*24}px)`;
 }
 const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
 const reset=()=>{measure();ask()};
