@@ -73,7 +73,7 @@ details[open]::details-content{height:auto;opacity:1}
 .pics.one{grid-template-columns:1fr}.pics.one img{aspect-ratio:auto}
 .player{max-width:860px;margin-top:28px}.player video{display:block;width:100%;aspect-ratio:1200/858;border-radius:18px;border:1px solid var(--line);background:var(--soft)}
 .steps{display:grid;align-items:start;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.steps button{all:unset;box-sizing:border-box;cursor:pointer;color:var(--mute);font-size:15px;line-height:1.35}.steps img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px var(--line);opacity:.6;transition:opacity .25s,box-shadow .25s}.steps span{display:block;margin-top:9px}.steps button:hover img,.steps button[aria-pressed=true] img{opacity:1}.steps button[aria-pressed=true]{color:var(--ink)}.steps button[aria-pressed=true] img{box-shadow:0 0 0 2.5px var(--ink)}.steps button:focus-visible img{box-shadow:0 0 0 3px #7c5cff}
-#me{height:337vh;margin-top:clamp(70px,12vh,140px);position:relative}
+#me{height:324vh;margin-top:clamp(70px,12vh,140px);position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -183,11 +183,11 @@ function measure(){
 function text(){lines.forEach((l,i)=>c.fillText(l,0,(i-(lines.length-1)/2)*size*1.02+size*.35))}
 function draw(){
   queued=false;
-  // The zoom starts while the photo is still sliding in, so the letters show after a little scroll.
-  const early=H*.93,p=still.matches?1:clamp((early-me.getBoundingClientRect().top)/(early+me.offsetHeight-H));
+  // Skip the start of the zoom: the section slides in with the letters already showing, and moves on from there.
+  const start=.32,p=still.matches?1:start+(1-start)*clamp(-me.getBoundingClientRect().top/(me.offsetHeight-H));
   const t=part(p,.1,.6),grad=ease(part(p,.47,.61)),up=ease(part(p,.72,.84));
   c.font=font();c.letterSpacing=-size*.015+'px';c.textAlign='center';
-  // The camera starts inside the stem of the "l" in Helen, then pulls back.
+  // The camera path begins inside the stem of the "l" in Helen, then pulls back.
   c.textAlign='left';const w0=c.measureText(lines[0]).width,lx=-w0/2+c.measureText('He').width+c.measureText('l').width/2-size*.0075,ly=(lines.length>1?-size*.51:0)+size*.02;c.textAlign='center';
   const far=Math.max(W/(size*.07),H/(size*.5))*1.25,k=Math.pow(far,1-ease(t)),f=(k-1)/(far-1),hold=Math.pow(f,.35);
   const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
