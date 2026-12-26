@@ -31,7 +31,7 @@ nav a:hover,.ghl:hover{color:var(--ink)}
 [data-look=light] :is(.brand,.by){--g3:#c9441f}
 /* Names fade into the gradient on hover, keyboard focus and tap. */
 .brand,summary h3{background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3)) no-repeat 0 0/0 100%;background-clip:text;-webkit-background-clip:text;transition:color .3s,background-size 0s .3s}
-summary h3{padding-bottom:.16em;margin-bottom:-.16em}
+summary h3{padding-bottom:.16em;margin-bottom:-.16em;background-image:linear-gradient(90deg,var(--big))}
 .brand:is(:hover,:focus-visible,:active),summary:is(:focus-visible,:active) h3{color:transparent;background-size:100% 100%;transition:color .3s,background-size 0s}
 @media(hover:hover){summary:hover h3{color:transparent;background-size:100% 100%;transition:color .3s,background-size 0s}}
 .sky{position:relative;flex:none;width:44px;height:44px;margin-inline:-16px -11px;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer;transition:color .2s,background .2s}.sky:hover{color:var(--ink);background:var(--soft)}
