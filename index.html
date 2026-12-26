@@ -12,14 +12,16 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css">
 <script>
 // The first text waits for its font, so the letters don't change shape while they move. After 1.5 seconds it stops waiting.
-{const d=document.documentElement,go=()=>delete d.dataset.wait;d.dataset.wait="";document.fonts.load('400 20px "Geist Variable"').then(go,go);setTimeout(go,1500)}
+{const d=document.documentElement,go=()=>delete d.dataset.wait;d.dataset.wait="";document.fonts.load('400 20px "Geist Variable"').then(go,go);setTimeout(go,1500);addEventListener("load",()=>setTimeout(()=>d.dataset.glide="",300))}
 </script>
 <script>if(/Mac|iPhone|iPad/.test(navigator.platform))document.documentElement.dataset.apple="";try{if(localStorage.look==="light")document.documentElement.dataset.look="light"}catch{}</script>
 <style>
 :root{color-scheme:light;--bg:#fff;--soft:#f5f3f8;--ink:#17131f;--mute:#5f5a6b;--line:#e4e0ea;--pill:#f1eef6;--heart:#d0188a;--g1:#4b3bc4;--g2:#b02f8c;--g3:#d9502f;--big:#4a28e0,#d0188a,#e8480f}
 :root[data-look=dark]{color-scheme:dark;--bg:#0c0a12;--soft:#17141f;--ink:#f6f3fa;--mute:#aaa4b8;--line:#2b2636;--pill:#1c1925;--g1:#a99bff;--g2:#f58acb;--g3:#ffab7d;--big:#8a66ff,#ff4aa5,#ff8b3d}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-padding-top:72px}
+/* Menu links glide. This is off until the page has loaded, so a refresh goes straight back to the same place. */
+@media(prefers-reduced-motion:no-preference){html[data-glide]{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Geist Variable",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
@@ -54,6 +56,8 @@ nav .gh{color:var(--ink);font-weight:600;line-height:1.4;padding:8px 17px;border
 .hero p{margin-top:24px;font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:46ch}
 /* When the page loads, the headline and then the text below it fade in and rise. */
 .hero :is(h1,p){animation:rise .7s cubic-bezier(.455,.03,.515,.955) backwards,fade .9s cubic-bezier(.455,.03,.515,.955) backwards}.hero p{animation-delay:.2s}[data-wait] .hero :is(h1,p){animation-play-state:paused}
+/* On refresh, browsers keep their place by following a piece of text. This one moves, so the page would scroll with it. */
+.hero{overflow-anchor:none}
 @keyframes rise{from{translate:0 30px}}
 @keyframes fade{from{opacity:0}}
 details{border-top:1px solid var(--line)}
@@ -153,7 +157,7 @@ footer .by{color:var(--ink);font-weight:500;padding-bottom:3px;background:linear
 .sec{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:var(--mute);margin-bottom:16px}
 #experience{margin-top:clamp(48px,8vh,84px)}
 @media(max-width:700px){nav a:not(.gh){display:none}nav{gap:22px}footer .wrap{flex-direction:column}summary{flex-direction:column;align-items:flex-start;gap:14px;padding:24px 0}.more{margin-left:0}.pics{grid-template-columns:1fr 1fr}.pics img:first-child{grid-column:span 2;grid-row:auto}.pics.one{grid-template-columns:1fr}.pics.one img{grid-column:auto}.steps{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}#me{height:100svh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#me{height:100svh}}
 </style>
 </head>
 <body>
