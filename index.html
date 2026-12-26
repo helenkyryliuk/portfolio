@@ -8,7 +8,12 @@
 <link rel="icon" href="icon.png?v=7" sizes="96x96" type="image/png">
 <link rel="icon" href="icon.svg?v=7" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=7">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/files/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css">
+<script>
+// The first text waits for its font, so the letters don't change shape while they move. After 1.5 seconds it stops waiting.
+{const d=document.documentElement,go=()=>delete d.dataset.wait;d.dataset.wait="";document.fonts.load('400 20px "Geist Variable"').then(go,go);setTimeout(go,1500)}
+</script>
 <script>if(/Mac|iPhone|iPad/.test(navigator.platform))document.documentElement.dataset.apple="";try{if(localStorage.look==="light")document.documentElement.dataset.look="light"}catch{}</script>
 <style>
 :root{color-scheme:light;--bg:#fff;--soft:#f5f3f8;--ink:#17131f;--mute:#5f5a6b;--line:#e4e0ea;--pill:#f1eef6;--heart:#d0188a;--g1:#4b3bc4;--g2:#b02f8c;--g3:#d9502f;--big:#4a28e0,#d0188a,#e8480f}
@@ -48,7 +53,7 @@ nav .gh{color:var(--ink);font-weight:600;line-height:1.4;padding:8px 17px;border
 .hero h1{font-weight:600;font-size:clamp(48px,6.25vw,80px);line-height:1.05;letter-spacing:-.015em}
 .hero p{margin-top:24px;font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:46ch}
 /* When the page loads, the headline and then the text below it fade in and rise. */
-.hero :is(h1,p){animation:rise .7s cubic-bezier(.455,.03,.515,.955) backwards,fade .9s cubic-bezier(.455,.03,.515,.955) backwards}.hero p{animation-delay:.15s}
+.hero :is(h1,p){animation:rise .7s cubic-bezier(.455,.03,.515,.955) backwards,fade .9s cubic-bezier(.455,.03,.515,.955) backwards}.hero p{animation-delay:.2s}[data-wait] .hero :is(h1,p){animation-play-state:paused}
 @keyframes rise{from{translate:0 30px}}
 @keyframes fade{from{opacity:0}}
 details{border-top:1px solid var(--line)}
