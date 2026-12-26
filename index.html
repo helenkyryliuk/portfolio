@@ -177,7 +177,7 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),part=(p,a,b)=>clamp((p-a)/(b-
 let W,H,size,lines,queued=false;
 const font=()=>`600 ${size}px "Geist Variable", system-ui, sans-serif`;
 function measure(){
-  const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+  const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;
   const narrow=W<700;lines=narrow?['Helen','Kyryliuk']:['Helen Kyryliuk'];size=clamp(W*.0625,48,80);
 }
 function text(){lines.forEach((l,i)=>c.fillText(l,0,(i-(lines.length-1)/2)*size*1.02+size*.35))}
@@ -190,7 +190,8 @@ function draw(){
   c.textAlign='left';const w0=c.measureText(lines[0]).width,lx=-w0/2+c.measureText('He').width+c.measureText('l').width/2-size*.0075,ly=(lines.length>1?-size*.51:0)+size*.02;c.textAlign='center';
   const far=Math.max(W/(size*.07),H/(size*.5))*1.25,k=Math.pow(far,1-ease(t)),f=(k-1)/(far-1),hold=Math.pow(f,.35);
   const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
-  c.clearRect(0,0,W,H);
+  // Set the scale on every frame: the browser can reset the canvas, for example when the graphics card restarts.
+  c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.clearRect(0,0,W,H);
   if(t>0){
     c.fillStyle=v('--bg');c.fillRect(0,0,W,H);
     c.save();c.translate(W/2-lx*k*hold,H/2-ly*k*hold-up*H*.1);c.scale(k,k);
@@ -203,7 +204,7 @@ function draw(){
 }
 const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
 const reset=()=>{measure();ask()};
-addEventListener('scroll',ask,{passive:true});addEventListener('resize',reset);still.addEventListener('change',reset);
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',reset);still.addEventListener('change',reset);cv.addEventListener('contextrestored',reset);
 // The sun/moon button swaps the look and remembers it for the next visit.
 const root=document.documentElement,sky=$('sky'),label=()=>{sky.ariaLabel=sky.title=root.dataset.look==='dark'?'Switch to light':'Switch to dark'};
 sky.onclick=()=>{root.dataset.look=root.dataset.look==='dark'?'light':'dark';try{localStorage.look=root.dataset.look}catch{}label();ask()};label();
