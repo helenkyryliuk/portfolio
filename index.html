@@ -101,6 +101,46 @@ nav .gh:is(:hover,:focus-visible,:active)::before{filter:blur(6px)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:16px;padding-block:36px;}footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}
 /* Here the name keeps its colour and only the underline turns into the gradient. */
 footer .by{color:var(--ink);font-weight:500;padding-bottom:3px;background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3)) no-repeat 0 100%/0 2px,linear-gradient(var(--line),var(--line)) no-repeat 0 100%/100% 1px;transition:background-size .35s cubic-bezier(.16,1,.3,1)}footer .by:is(:hover,:focus-visible,:active){background-size:100% 2px,100% 1px}
+/* The headline fills the first screen and the animation fills the second. 67px is the header. */
+.hero,.show{min-height:calc(100vh - 67px);min-height:calc(100svh - 67px)}
+/* The iPhone that turns into a MacBook and back, to the right of the headline. */
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);column-gap:clamp(20px,4vw,56px);align-content:center;padding-block:32px}
+.dv{grid-area:1/2/3/3}.caps{align-self:end}.ctl{align-self:start}
+.caps,.picks{list-style:none;margin:0;padding:0}.caps{display:grid}
+.caps li{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.caps li.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s .45s,transform .9s .45s cubic-bezier(.16,1,.3,1),visibility 0s .45s}
+.caps strong{display:block;width:fit-content;font-size:clamp(28px,3.2vw,40px);line-height:1.2;font-weight:600;letter-spacing:-.02em;background:linear-gradient(90deg,var(--big));background-clip:text;-webkit-background-clip:text;color:transparent}
+.caps p{margin-top:10px;color:var(--mute);max-width:32ch}
+.ctl{display:flex;align-items:center;gap:4px;margin:22px 0 0 -10px}
+.picks{display:flex}.ctl button{border:0;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center;height:44px}
+.picks button{width:28px;padding:0}.picks button::before{content:"";width:9px;height:9px;border-radius:9px;background:currentColor;opacity:.55;transition:width .5s cubic-bezier(.16,1,.3,1),opacity .3s}
+.picks button[aria-current=true]{width:46px}.picks button[aria-current=true]::before{width:30px;opacity:1;background:linear-gradient(90deg,var(--big))}
+.play{width:44px;border-radius:50%;padding:0}.play:hover{color:var(--ink);background:var(--soft)}.play svg{width:18px;height:18px}
+.play .go,.play[data-paused] .stop{display:none}.play[data-paused] .go{display:block}
+.dv{container-type:inline-size;position:relative;isolation:isolate}
+.dvin{--lw:clamp(min(80cqw,300px),70cqw,500px);--ph:clamp(345px,60cqw,405px);--top:calc(var(--ph)*.062);--menu:calc(var(--lw)*.026);--t:1.5s cubic-bezier(.65,0,.2,1);height:calc(var(--ph) + 48px);display:grid;place-items:center;perspective:1500px}
+.dvin::before{content:"";position:absolute;z-index:-1;inset:12% 6%;background:linear-gradient(90deg,#3f74e8,#7a4fd6 50%,#c23bb0);filter:blur(70px);opacity:.34;border-radius:50%}
+[data-look=light] .dvin::before{opacity:.22}
+.mach{position:relative;width:calc(var(--ph)*.4621);height:var(--ph);transform:rotateY(-13deg) rotateX(3deg);transition:width var(--t),height var(--t),transform var(--t)}
+.mach.lap{width:var(--lw);height:calc(var(--lw)*.625 + var(--menu));transform:none}
+/* Black screen edge, then a metal frame. */
+.scr{position:absolute;inset:0;overflow:hidden;border-radius:31px;background:linear-gradient(135deg,#eceaff,#fbeaf5);box-shadow:0 0 0 5px #050506,0 0 0 6px #55525a,0 0 0 8px #b9b5b2,0 0 0 9px #6d6966,0 30px 60px -18px #0009;transition:border-radius var(--t),box-shadow var(--t)}
+.lap .scr{border-radius:11px 11px 2px 2px;box-shadow:0 0 0 6px #050506,0 0 0 6.5px #050506,0 0 0 8px #b4b2ba,0 0 0 8.5px #6d6b75,0 30px 60px -18px #0009}
+.scr img{position:absolute;top:var(--top);left:50%;transform:translateX(-50%);opacity:0;transition:opacity .35s;max-width:none}
+.scr img.on{opacity:1;z-index:1;transition:opacity .75s .6s ease-out}
+[data-look=dark] .scr img,[data-look=dark] .bar{filter:brightness(.88)}[data-look=dark] .scr{background:linear-gradient(135deg,#d3d2ee,#e3d3e4)}
+.scr .m{height:var(--ph);width:calc(var(--ph)*.4621)}.scr .l{top:var(--menu);width:var(--lw);height:calc(var(--lw)*.625)}
+.bar{position:absolute;z-index:2;inset:0 0 auto;height:var(--top);padding:4px 17px 0 25px;display:flex;align-items:center;justify-content:space-between;color:#111;font:600 11px/1 system-ui,sans-serif;transition:opacity .3s .7s}.bar svg{width:35px}
+.lap .bar{opacity:0;transition:opacity .15s}
+/* The iPhone's camera pill becomes the MacBook's notch. */
+.isle{position:absolute;z-index:3;top:8px;left:50%;width:58px;height:17px;border-radius:0 0 17px 17px;border-radius:17px;background:#050506;transform:translateX(-50%);transition:top var(--t),width var(--t),height var(--t),border-radius var(--t)}
+.lap .isle{top:-1px;width:calc(var(--lw)*.11);height:calc(var(--menu)*.92);border-radius:0 0 5px 5px}
+.key{position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#8b8784,#cfcbc8);transition:opacity .3s .8s}.lap .key{opacity:0;transition:opacity .15s}
+.k1{left:-11.5px;top:18%;height:4.5%}.k2{left:-11.5px;top:26%;height:8%}.k3{left:-11.5px;top:36%;height:8%}.k4{right:-11.5px;top:29%;height:12.5%}
+.base{position:absolute;top:calc(100% + 8px);left:-7.5%;right:-7.5%;height:13px;border-radius:2px 2px 12px 12px/2px 2px 9px 9px;background:linear-gradient(#efedf2,#c9c7cf 35%,#a3a1aa 75%,#6f6d77);transform:scaleX(.3);opacity:0;transition:transform var(--t),opacity .3s}
+.base::before{content:"";position:absolute;inset:0 43% auto;height:5px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#8f8d96,#b9b7bf 20% 80%,#8f8d96)}
+.lap .base{transform:none;opacity:1;transition:transform var(--t),opacity .5s .5s}
+@media(max-width:860px){.show{grid-template-columns:1fr}.dv{grid-area:auto}.caps{text-align:center}.caps strong,.caps p{margin-inline:auto}.ctl{justify-content:center;margin:8px 0 0}}
 @media(max-width:700px){nav a:not(.gh){display:none}nav{gap:22px}footer .wrap{flex-direction:column}summary{flex-direction:column;align-items:flex-start;gap:14px;padding:24px 0}.more{margin-left:0}.pics{grid-template-columns:1fr 1fr}.pics img:first-child{grid-column:span 2;grid-row:auto}.pics.one{grid-template-columns:1fr}.pics.one img{grid-column:auto}.steps{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}#me{height:100svh}}
 </style>
@@ -113,6 +153,11 @@ footer .by{color:var(--ink);font-weight:500;padding-bottom:3px;background:linear
     <h1>Software that <span class="grad">feels easy to use.</span></h1>
     <p>I'm Helen, a software developer. I build web apps, and AI agents that help look after them.</p>
   </section>
+  <div class="show" role="group" aria-label="PayPilot on phone and laptop">
+    <div class="dv"><div class="dvin"><div class="mach"><i class="key k1"></i><i class="key k2"></i><i class="key k3"></i><i class="key k4"></i><div class="base"></div><div class="scr"><div class="bar" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 12" fill="currentColor"><rect y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="3" width="3" height="8" rx="1"/><rect x="13.5" y="1" width="3" height="10" rx="1"/><rect x="23.5" y="1.5" width="19" height="9.5" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="25.2" y="3.2" width="15.6" height="6.1" rx="1.7"/><rect x="43.7" y="4.6" width="1.6" height="3.3" rx=".8" opacity=".5"/></svg></div><i class="isle"></i><img class="m on" src="show-m-pay.webp" width="390" height="844" alt="PayPilot payment page on a phone"><img class="l" src="show-l-dash.webp" width="1280" height="800" alt="PayPilot sales dashboard on a laptop" aria-hidden=true><img class="m" src="show-m-dash.webp" width="390" height="844" alt="PayPilot sales dashboard on a phone" aria-hidden=true><img class="l" src="show-l-ai.webp" width="1280" height="800" alt="PayPilot page about its AI agent on a laptop" aria-hidden=true></div></div></div></div>
+    <ul class="caps"><li class=on><strong>Easy to pay</strong><p>A buyer opens a link, sees the price and pays through Stripe.</p></li><li><strong>Clear at a glance</strong><p>Sales, trends and products together on one dashboard.</p></li><li><strong>Accessible</strong><p>The same dashboard on a phone, with readable text and clear contrast.</p></li><li><strong>AI with limits</strong><p>An AI agent writes the fix. A person reviews every change.</p></li></ul>
+    <div class="ctl"><ul class="picks"><li><button type="button" aria-label="Show: Easy to pay" aria-current="true"></button></li><li><button type="button" aria-label="Show: Clear at a glance" aria-current="false"></button></li><li><button type="button" aria-label="Show: Accessible" aria-current="false"></button></li><li><button type="button" aria-label="Show: AI with limits" aria-current="false"></button></li></ul><button type="button" class="play" aria-label="Pause animation"><svg class="stop" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="3.6" height="12" rx="1.2"/><rect x="10.4" y="3" width="3.6" height="12" rx="1.2"/></svg><svg class="go" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5 3.4v11.2a.8.8 0 0 0 1.2.7l9-5.6a.8.8 0 0 0 0-1.4l-9-5.6A.8.8 0 0 0 5 3.4z"/></svg></button></div>
+  </div>
   <section id="work" aria-label="Projects">
     <details name="work">
       <summary><h3>PayPilot</h3><span class="more">Payment links for creators<i></i></span></summary>
@@ -220,6 +265,17 @@ document.querySelectorAll('.steps button').forEach(b=>b.addEventListener('click'
 }));
 reset();document.fonts.load('600 80px "Geist Variable"').then(reset);
 }
+</script>
+<script>
+(()=>{const box=document.querySelector('.show'),q=x=>[...box.querySelectorAll(x)],mach=q('.mach')[0],imgs=q('.scr img'),caps=q('.caps li'),picks=q('.picks button'),play=q('.play')[0];
+let now=0,timer,seen=false,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const show=n=>{now=n;mach.classList.toggle('lap',imgs[n].classList.contains('l'));
+[imgs,caps].forEach(a=>a.forEach((e,i)=>e.classList.toggle('on',i===n)));imgs.forEach((e,i)=>i===n?e.removeAttribute('aria-hidden'):e.setAttribute('aria-hidden','true'));picks.forEach((e,i)=>e.setAttribute('aria-current',i===n))};
+const run=()=>{clearInterval(timer);if(!paused&&seen)timer=setInterval(()=>show((now+1)%imgs.length),6500)};
+const label=()=>{play.toggleAttribute('data-paused',paused);play.setAttribute('aria-label',paused?'Play animation':'Pause animation')};
+play.onclick=()=>{paused=!paused;label();run()};
+picks.forEach((e,i)=>e.onclick=()=>{paused=true;label();run();show(i)});
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;run()},{threshold:.3}).observe(box);label()})();
 </script>
 </body>
 </html>
