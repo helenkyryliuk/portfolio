@@ -31,7 +31,7 @@ nav a:hover,.ghl:hover{color:var(--ink)}
 [data-look=light] :is(.brand,.by){--g3:#c9441f}
 /* Names fade into the gradient on hover, keyboard focus and tap. */
 .brand,summary h3{background:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3)) no-repeat 0 0/0 100%;background-clip:text;-webkit-background-clip:text;transition:color .3s,background-size 0s .3s}
-summary h3{padding-bottom:.16em;margin-bottom:-.16em}
+summary h3{padding-bottom:.16em;margin-bottom:-.16em;background-image:linear-gradient(90deg,var(--big))}
 .brand:is(:hover,:focus-visible,:active),summary:is(:focus-visible,:active) h3{color:transparent;background-size:100% 100%;transition:color .3s,background-size 0s}
 @media(hover:hover){summary:hover h3{color:transparent;background-size:100% 100%;transition:color .3s,background-size 0s}}
 .sky{position:relative;flex:none;width:44px;height:44px;margin-inline:-16px -11px;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer;transition:color .2s,background .2s}.sky:hover{color:var(--ink);background:var(--soft)}
@@ -141,12 +141,14 @@ footer .by{color:var(--ink);font-weight:500;padding-bottom:3px;background:linear
 .base::before{content:"";position:absolute;inset:0 43% auto;height:5px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#8f8d96,#b9b7bf 20% 80%,#8f8d96)}
 .lap .base{transform:none;opacity:1;transition:transform var(--t),opacity .5s .5s}
 @media(max-width:860px){.show{grid-template-columns:1fr}.dv{grid-area:auto}.caps{text-align:center}.caps strong,.caps p{margin-inline:auto}.ctl{justify-content:center;margin:8px 0 0}}
+.sec{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:var(--mute);margin-bottom:16px}
+#experience{margin-top:clamp(48px,8vh,84px)}
 @media(max-width:700px){nav a:not(.gh){display:none}nav{gap:22px}footer .wrap{flex-direction:column}summary{flex-direction:column;align-items:flex-start;gap:14px;padding:24px 0}.more{margin-left:0}.pics{grid-template-columns:1fr 1fr}.pics img:first-child{grid-column:span 2;grid-row:auto}.pics.one{grid-template-columns:1fr}.pics.one img{grid-column:auto}.steps{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}#me{height:100svh}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="https://www.linkedin.com/in/helenkyryliuk/" target="_blank" rel="noreferrer">Helen Kyryliuk</a><nav aria-label="Main"><a href="#work">Projects</a><a href="#me">About</a><a href="#coffee">Coffee?</a><a class="gh" href="https://github.com/helenkyryliuk" target="_blank" rel="noreferrer"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><button class="sky" id="sky" type="button"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 14.200A8.700 8.700 0 0 1 9.800 3.500a8.700 8.700 0 1 0 10.700 10.700z"/></svg></button></nav></div></header>
+<header><div class="wrap"><a class="brand" href="https://www.linkedin.com/in/helenkyryliuk/" target="_blank" rel="noreferrer">Helen Kyryliuk</a><nav aria-label="Main"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#me">About</a><a class="gh" href="https://github.com/helenkyryliuk" target="_blank" rel="noreferrer"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><button class="sky" id="sky" type="button"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 14.200A8.700 8.700 0 0 1 9.800 3.500a8.700 8.700 0 1 0 10.700 10.700z"/></svg></button></nav></div></header>
 <main>
 <div class="wrap">
   <section class="hero">
@@ -158,7 +160,8 @@ footer .by{color:var(--ink);font-weight:500;padding-bottom:3px;background:linear
     <ul class="caps"><li class=on><strong>Easy to pay</strong><p>A buyer opens a link, sees the price and pays through Stripe.</p></li><li><strong>Clear at a glance</strong><p>Sales, trends and products together on one dashboard.</p></li><li><strong>Accessible</strong><p>The same dashboard on a phone, with readable text and clear contrast.</p></li><li><strong>AI with limits</strong><p>An AI agent writes the fix. A person reviews every change.</p></li></ul>
     <div class="ctl"><ul class="picks"><li><button type="button" aria-label="Show: Easy to pay" aria-current="true"></button></li><li><button type="button" aria-label="Show: Clear at a glance" aria-current="false"></button></li><li><button type="button" aria-label="Show: Accessible" aria-current="false"></button></li><li><button type="button" aria-label="Show: AI with limits" aria-current="false"></button></li></ul><button type="button" class="play" aria-label="Pause animation"><svg class="stop" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="3.6" height="12" rx="1.2"/><rect x="10.4" y="3" width="3.6" height="12" rx="1.2"/></svg><svg class="go" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5 3.4v11.2a.8.8 0 0 0 1.2.7l9-5.6a.8.8 0 0 0 0-1.4l-9-5.6A.8.8 0 0 0 5 3.4z"/></svg></button></div>
   </div>
-  <section id="work" aria-label="Projects">
+  <section id="work" aria-labelledby="t-work">
+    <h2 class="sec" id="t-work">Projects</h2>
     <details name="work">
       <summary><h3>PayPilot</h3><span class="more">Payment links for creators<i></i></span></summary>
       <div class="body"><p>A creator makes a link, a buyer pays through Stripe, and the payment shows up in the creator's dashboard.</p>
@@ -172,6 +175,9 @@ footer .by{color:var(--ink);font-weight:500;padding-bottom:3px;background:linear
       <ul class="tags" aria-label="Technologies"><li>Claude Code</li><li>MCP</li><li>GitHub Actions</li><li>Rollbar</li><li>TypeScript</li></ul>
       <div class="pics one"><img src="paypilot-ai.jpg" alt="The Built-in AI section of the PayPilot site"></div></div>
     </details>
+  </section>
+  <section id="experience" aria-labelledby="t-exp">
+    <h2 class="sec" id="t-exp">Experience</h2>
     <details name="work">
       <summary><h3>The Wild Fields</h3><span class="more">A card game by Porohy Games<i></i></span></summary>
       <div class="body"><p>I built the game's main tutorial system, improved the main menu, and researched players, pricing and languages. As a native speaker, I also checked the Ukrainian translation.</p>
